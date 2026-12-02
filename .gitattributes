@@ -1,0 +1,8 @@
+# 修正 GitHub 语言统计：本项目主体是 MoonBit
+*.mbt linguist-language=MoonBit
+*.mbti linguist-language=MoonBit
+*.moonPKG linguist-language=MoonBit
+
+# 构建产物与生成数据不计入语言统计
+web-demo/mbapi.js linguist-generated=true
+web-demo/data/*.json linguist-generated=true
