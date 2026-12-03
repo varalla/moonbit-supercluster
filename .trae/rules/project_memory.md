@@ -98,6 +98,23 @@ web-demo/                  浏览器在线演示（Leaflet + 广东六城 10 万
 
 ## 黑客松提交流程要点（2026-11-20 对话）
 
+- **许可合规驳回与复审回复（2026-12-03）**：初审以「未保留上游 ISC 声明」驳回（DataV 缺口未据此驳回）；已修复（fb04e58：THIRD_PARTY_NOTICES.md 逐字 ISC 全文 + 三衍生文件头部声明 + LICENSE 指引 + 双 README 改写；DataV 按仅演示用途+来源说明补齐）。**回复渠道 = 原报名渠道**（表单回复入口/群/工单/Issue 评论区，组委会不会主动看仓库）。复审回复话术待用户在其他设备修改后使用：
+
+> 收到驳回反馈，已逐条完成修复，提交 `fb04e58`（gitee 与 GitHub 双仓库均已同步，均为最新提交）：
+>
+> **1. 上游 ISC 声明缺失（本次驳回点）**
+> - 新增 `THIRD_PARTY_NOTICES.md`：mapbox/supercluster（© Mapbox, ISC）与 mourner/kdbush（© Vladimir Agafonkin, ISC）许可全文逐字保留，并附衍生文件对应关系（`src/supercluster.mbt`、`src/kdbush.mbt`、测试 fixture `src/places_fixture_test.mbt`）
+> - 三个衍生文件源码头部内嵌 ISC 版权与许可声明，随源码副本分发
+> - `LICENSE` 尾部注明：本项目 BSD-2-Clause 仅覆盖 MoonBit 移植自有代码，不替代上游 ISC 义务，第三方声明文件须随附分发
+> - 双 README 许可节同步改写
+>
+> **2. DataV 再分发许可缺口（补充修复）**
+> - `THIRD_PARTY_NOTICES.md` 注明 demo 边界数据 `gd_cities.json` 来自阿里云 DataV.GeoAtlas，仅演示用途、须遵守发布方条款；高德地图瓦片为运行时按需加载，不随仓库再分发
+>
+> 仓库：https://github.com/varalla/moonbit-supercluster （public）
+> 请问是否需要重新提交复审流程，或直接由贵方复核上述提交？
+
+
 - 组委会不会主动看仓库 → 必须通过原报名渠道（表单/群/Issue）主动回复「已完成」+ 仓库链接 + 成果一句话 + 演示方式
 - 真正完成时的标记动作清单：README 状态行改 ✅ → 打 tag（附注测试结果）→ 建 Release → `moon publish` 到 mooncakes.io → 录 demo 视频/截图
 - 当前阶段只推代码与文档，不做任何"完成"性质的对外标记
