@@ -1,5 +1,16 @@
-// Embedded test fixtures copied from mapbox/supercluster test data
-// (BSD-2-Clause, (c) Volodymyr Agafonkin, Mapbox). Used for parity tests.
+// Embedded test fixtures copied verbatim from mapbox/supercluster test data
+// (test/fixtures/places.json). Used for parity tests.
+//
+// From mapbox/supercluster, licensed under the ISC license:
+//
+//   ISC License
+//   Copyright (c) 2024, Mapbox
+//
+//   Permission to use, copy, modify, and/or distribute this software for any
+//   purpose with or without fee is hereby granted, provided that the above
+//   copyright notice and this permission notice appear in all copies.
+//
+// The full notices file is THIRD_PARTY_NOTICES.md at the repo root.
 
 let places_json : String =
   #|{

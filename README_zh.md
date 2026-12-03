@@ -386,10 +386,14 @@ web-demo/                  浏览器在线演示：Leaflet 地图 + 10 万点聚
 
 ## 许可证
 
-BSD-2-Clause —— 本项目为以下作品的衍生作品：
+本仓库自有代码采用 **BSD-2-Clause** 许可；上游作品为 **ISC** 许可：
 
 - [mapbox/supercluster](https://github.com/mapbox/supercluster)
-  © Volodymyr Agafonkin, Mapbox
-- [mourner/kdbush](https://github.com/mourner/kdbush) © Volodymyr Agafonkin
+  © Mapbox（ISC）—— 衍生材料：`src/supercluster.mbt`、测试 fixture `src/places_fixture_test.mbt`
+- [mourner/kdbush](https://github.com/mourner/kdbush)
+  © Vladimir Agafonkin（ISC）—— 衍生材料：`src/kdbush.mbt`
 
-详见 [LICENSE](LICENSE)。测试中使用的上游 fixture 采用相同许可证。
+按 ISC 许可要求，上游的版权与许可声明已逐字保留于
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)（含移植文件对应关系、
+demo 边界数据 DataV.GeoAtlas 与地图瓦片服务来源说明），分发时须随附保留。
+详见 [LICENSE](LICENSE) 与该声明文件。

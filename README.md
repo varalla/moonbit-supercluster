@@ -430,10 +430,18 @@ web-demo/                  Browser demo: Leaflet map + 100k points,
 
 ## License
 
-BSD-2-Clause — this is a derivative work of:
+This repo's own code is licensed under **BSD-2-Clause**; the upstream works
+are licensed under **ISC**:
 
 - [mapbox/supercluster](https://github.com/mapbox/supercluster)
-  © Volodymyr Agafonkin, Mapbox
-- [mourner/kdbush](https://github.com/mourner/kdbush) © Volodymyr Agafonkin
+  © Mapbox (ISC) — derived material: `src/supercluster.mbt` and the test
+  fixture `src/places_fixture_test.mbt`
+- [mourner/kdbush](https://github.com/mourner/kdbush)
+  © Vladimir Agafonkin (ISC) — derived material: `src/kdbush.mbt`
 
-See [LICENSE](LICENSE). Upstream fixtures used in tests carry the same license.
+As required by the ISC license, the upstream copyright and permission
+notices are reproduced verbatim in
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) (which also maps derived
+files and documents the source of the demo boundary data from
+DataV.GeoAtlas and the demo map tile service). These notices must be kept
+and distributed with any copy. See [LICENSE](LICENSE) and the notices file.

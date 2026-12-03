@@ -23,3 +23,13 @@ SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
 CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+------------------------------------------------------------------------------
+Third-party notices
+
+This is a derivative work of mapbox/supercluster and mourner/kdbush, both
+licensed under the ISC license. The ISC copyright and permission notices
+must be retained in all copies of those upstream materials (including the
+ported sources and the test fixture). They are reproduced verbatim in
+THIRD_PARTY_NOTICES.md, which must be distributed together with this
+license.
