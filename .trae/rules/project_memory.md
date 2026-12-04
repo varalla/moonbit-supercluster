@@ -10,6 +10,7 @@
 - **模块名**：`moonbitgis/supercluster`，版本 0.1.0，License BSD-2-Clause（与上游一致，注明衍生作品归属）
 - **状态**：🚧 **开发中（对外口径）**——技术上 26/26 测试全绿（17 对拍原版 + 9 扩展）、demo 可运行、双语 README 已推送，但**作品尚未完成，只是可运行 demo**。README 状态行写「🚧 开发中」，任何对外材料不得声称已完成；曾按"已完成"打过 `v0.1.0` tag 后按用户要求撤回（本地+双远程已删），真完成前勿再打 release tag。
 - **许可合规（2026-12-03 初审驳回后修复）**：上游 mapbox/supercluster 与 mourner/kdbush 均为 **ISC**（不是 BSD——此前源文件头注释写错已纠正）。ISC 要求版权+许可声明随所有副本保留。现修复：`THIRD_PARTY_NOTICES.md`（两份 ISC 全文逐字保留 + 衍生文件映射 + DataV.GeoAtlas 边界数据/高德瓦片来源说明）、LICENSE 尾部加第三方指引、三个衍生文件（supercluster.mbt/kdbush.mbt/places_fixture_test.mbt）头部带 ISC 声明、双 README 许可节改写。DataV 再分发条款按"仅演示用途 + 注明来源"处理。
+- **许可合规二审驳回（2026-12-04，提交 861c1f4）与修复**：mbapi.js 是 moon build 打包产物，**内联了 moonbitlang/core（Apache-2.0）编译代码**——审核要求随分发补 Apache-2.0 全文 + 上游 NOTICE（IDEA 归属 + fdlibm/v8/Go/musl/Arm/FreeBSD/zlib 七类二级许可）。修复：THIRD_PARTY_NOTICES.md 新增 §5（core Apache-2.0 全文 + NOTICE 全文逐字，注明打包自 moon 0.1.20261117 工具链内置 core）、**mbapi.js 头部加 attribution 注释**（单独拷走产物也自带声明；注意：该注释下次重建产物会被覆盖，需重加或后处理固化）、LICENSE/双 README/项目申报书许可节同步。两轮驳回均为纯文档/注释级合规，无代码变更。
 
 ## 构建与验证命令
 
