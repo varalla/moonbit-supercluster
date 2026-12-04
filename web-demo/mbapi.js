@@ -1,3 +1,13 @@
+// Browser binding artifact for moonbit-supercluster, built by
+// `moon build --target js web-demo/mbapi` (moon 0.1.20261117).
+//
+// Third-party license attribution:
+//   - Bundled MoonBit runtime/standard-library code is from moonbitlang/core,
+//     licensed under Apache-2.0 (© International Digital Economy Academy and
+//     contributors). The full Apache-2.0 text and the upstream NOTICE content
+//     are reproduced in THIRD_PARTY_NOTICES.md at the repository root.
+//   - The ported clustering engine and KD-tree derive from mapbox/supercluster
+//     and mourner/kdbush (ISC notices in the same file).
 const $reinterpret_view = new DataView(new ArrayBuffer(8));
 function $i64_reinterpret_f64(a) {
   $reinterpret_view.setBigUint64(0, BigInt.asUintN(64, a), false);

@@ -438,9 +438,13 @@ are licensed under **ISC**:
   fixture `src/places_fixture_test.mbt`
 - [mourner/kdbush](https://github.com/mourner/kdbush)
   © Vladimir Agafonkin (ISC) — derived material: `src/kdbush.mbt`
+- [moonbitlang/core](https://github.com/moonbitlang/core) (Apache-2.0) —
+  the browser artifact `web-demo/mbapi.js` bundles compiled MoonBit
+  standard-library code; the full Apache-2.0 text and the upstream NOTICE
+  content are reproduced in the notices file
 
-As required by the ISC license, the upstream copyright and permission
-notices are reproduced verbatim in
+As required by the ISC / Apache-2.0 licenses, the upstream copyright and
+permission notices are reproduced verbatim in
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) (which also maps derived
 files and documents the source of the demo boundary data from
 DataV.GeoAtlas and the demo map tile service). These notices must be kept

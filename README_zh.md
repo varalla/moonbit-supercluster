@@ -392,8 +392,11 @@ web-demo/                  浏览器在线演示：Leaflet 地图 + 10 万点聚
   © Mapbox（ISC）—— 衍生材料：`src/supercluster.mbt`、测试 fixture `src/places_fixture_test.mbt`
 - [mourner/kdbush](https://github.com/mourner/kdbush)
   © Vladimir Agafonkin（ISC）—— 衍生材料：`src/kdbush.mbt`
+- [moonbitlang/core](https://github.com/moonbitlang/core)（Apache-2.0）——
+  浏览器产物 `web-demo/mbapi.js` 内联打包了 MoonBit 标准库编译代码，
+  Apache-2.0 全文与上游 NOTICE 内容逐字并入声明文件
 
-按 ISC 许可要求，上游的版权与许可声明已逐字保留于
+按 ISC / Apache-2.0 许可要求，上游的版权与许可声明已逐字保留于
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)（含移植文件对应关系、
 demo 边界数据 DataV.GeoAtlas 与地图瓦片服务来源说明），分发时须随附保留。
 详见 [LICENSE](LICENSE) 与该声明文件。

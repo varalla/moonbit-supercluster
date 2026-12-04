@@ -33,3 +33,9 @@ must be retained in all copies of those upstream materials (including the
 ported sources and the test fixture). They are reproduced verbatim in
 THIRD_PARTY_NOTICES.md, which must be distributed together with this
 license.
+
+In addition, the browser demo artifact web-demo/mbapi.js bundles compiled
+portions of the MoonBit standard library moonbitlang/core, licensed under
+Apache-2.0. The full Apache-2.0 license text and the content of the
+upstream NOTICE file are likewise reproduced verbatim in
+THIRD_PARTY_NOTICES.md.
