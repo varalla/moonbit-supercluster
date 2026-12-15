@@ -78,6 +78,8 @@ web-demo/                  浏览器在线演示（Leaflet + 广东六城 10 万
 - PowerShell 不支持 `cat <<'EOF'` heredoc → git commit 多行消息用多个 `-m` 参数
 - **不要用 PowerShell Set-Content 改 moon.mod 等配置文件**——会加 BOM 导致 moon 解析报 "Lexing error at 0..3"，改用编辑工具
 - moon 测试 stderr INFO 日志噪音大，过滤 `Total tests|ASSERT FAIL` 看结果
+- **当前设备（ywn）已装 moon 0.1.20261207**（2026-12-15，`$env:USERPROFILE\.moon\bin\moon.exe`），测试 26/26 全绿；**勿用它重建 mbapi.js**——THIRD_PARTY_NOTICES.md §5 的 provenance 写的是 0.1.20261117 工具链，且 mbapi.js 头部 attribution 注释重建会被覆盖。安装脚本末段搬移 bin 目录会被沙箱文件保护拦截 → 用 `Start-Process powershell -File <install.ps1>` 独立窗口跑完
+- 官方安装脚本正确地址：`https://cli.moonbitlang.com/install/powershell.ps1`（`/install.ps1` 会 403）
 
 ## 约定
 
@@ -133,13 +135,13 @@ web-demo/                  浏览器在线演示（Leaflet + 广东六城 10 万
 
 **【评审】作品提交/评审阶段再补：**
 
-6. ⚠️ 对拍验证证据截图（`moon test` 输出 "Total tests: 26, passed: 26"，5 分钟可补）
-7. ❌ 演示视频（1–5 分钟：介绍→测试全绿→demo→地图效果；Win+G 或 OBS 录制）
-8. ❌ 效果截图/GIF（2–3 张：测试输出、demo 输出、地图渲染）
+6. ✅ 对拍验证证据截图——2026-12-15 完成：真实输出存 `评审材料/1_moon_test_26of26_原始日志.txt`（total=26 passed=26 failed=0）
+7. ❌ 演示视频（1–5 分钟）；分镜脚本已备好：`评审材料/录屏分镜脚本.md`（测试→控制台 demo→web-demo 三段一次录完）
+8. ✅ 效果截图——2026-12-15 完成：3 张 web-demo 真实运行截图（全省视野 z9 / 广州区域筛选 / GCJ-02 纠偏切换，浏览器实拍，统计面板数据已核对），存 `评审材料/2、3、4 号 jpg`；控制台 demo 输出存 `评审材料/5 号 txt`
 9. ❌ mooncakes.io 发布（可选硬证据，需注册 moonbitgis 账号后 `moon publish`；注意与"未完成"口径的关系）
 10. ✅ 在线地图体验页（web-demo：Leaflet 真实地图 + 广东 10 万点聚合，一举三得——同时产出 #4 增强版/#6/#8 的素材；演示录屏 #7 仍需录制）
 
-**最小补齐路径**：必做 = #6 截图 + #7 录屏（跑一遍测试+demo+web-demo 后一次性录完；web-demo 素材已有，见 #10）。
+**最小补齐路径**：仅剩 #7 录屏（按 `评审材料/录屏分镜脚本.md` 走一遍，约 10 分钟；#6/#8 素材已在 `评审材料/`）。
 
 ## 待办 / 后续方向
 

@@ -1,0 +1,2 @@
+﻿2026-12-12T17:28:59.925130Z  INFO run_test:run_test_impl: moon::run::runtest:281: test run completed total=26 passed=26
+ failed=0 skipped=0 unsupported=0
