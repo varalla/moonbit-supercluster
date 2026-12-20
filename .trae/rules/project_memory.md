@@ -145,7 +145,8 @@ web-demo/                  浏览器在线演示（Leaflet + 广东六城 10 万
 
 ## 待办 / 后续方向
 
-- [ ] mooncakes.io 发布（`moon publish`，需注册 moonbitgis 账号）
-- [ ] Wasm 绑定产物落地（核心库已验证：`moon test --target wasm-gc src` / `--target wasm src` 均 26/26 全绿，2026-11-23；卡点在 web-demo/mbapi 的 `extern "js"` 不支持 wasm-gc 后端，需重写 FFI——宿主一次性喂数据 + 字符串缓冲区出参 + loader.js，浏览器不能直接 import .wasm；当前对外产物仅 JS 后端 mbapi.js）
-- [ ] 性能基准对比原版 JS（100 万点 load + 查询耗时）
+- [ ] mooncakes.io 发布（`moon publish`，需注册 moonbitgis 账号）——2026-12-21 状态：moon.mod 就绪（0.1.0），本机 moon 0.1.20261207 可用；卡在 `moon login` 授权（用户自行完成）；流程 = mooncakes.io 用 GitHub varalla 注册/登录 → `moon login` → `moon publish --dry-run` → `moon publish`
+- [ ] Wasm 绑定产物落地（核心库已验证：`moon test --target wasm-gc src` / `--target wasm src` 均 26/26 全绿，2026-11-23；卡点在 web-demo/mbapi 的 `extern "js"` 不支持 wasm-gc 后端，需重写 FFI——宿主一次性喂数据 + 字符串缓冲区出参 + loader.js，浏览器不能直接 import .wasm；当前对外产物仅 JS 后端 mbapi.js）。**2026-12-21 用户拍板：本次验收不做，验收通过后作为二期特性**——评估结论：非官方验收必需；价值在性能（JS 后端比原版慢 2.7–3.25x，Wasm-GC 预期缩小差距）与技术叙事（MoonBit 主推 Wasm-GC）；话术口径写「核心库 Wasm/Wasm-GC 测试通过（26/26），浏览器绑定在路线图中」
+- [x] 性能基准对比原版 JS（2026-12-21 完成：bench/ 目录 1M 点同种子同选项对拍，load 2.70x / query 3.25x，簇数逐批一致；结果入双语 README Performance 节 + 评审材料/7 号文件；提交 fb5a5ea）
+- [x] mbapi.js 头部 attribution 固化（2026-12-21 完成：web-demo/tools/add_attribution.js 幂等脚本，重建后补跑；JS_BINDING_API.md 重建步骤已更新；提交 fb5a5ea）
 - [ ] 黑客松提交材料（演示视频/截图）
