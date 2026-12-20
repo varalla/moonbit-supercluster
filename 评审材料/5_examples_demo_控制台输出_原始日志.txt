@@ -1,14 +1,14 @@
-﻿moon.exe : 2026-12-15T15:14:29.909783Z  INFO run_run:build_package_executable:sync_module_dependencies: moonbuild::prep
+﻿moon.exe : 2026-12-20T19:31:21.180982Z  INFO run_run:build_package_executable:sync_module_dependencies: moonbuild::prep
 are:99: Starting dependency sync for source directory: C:\Users\ywn\Desktop\project\moonbit-supercluster
 所在位置 行:15 字符: 910
 + ... M = 'dumb'; & "$env:USERPROFILE\.moon\bin\moon.exe" run examples/demo ...
 +                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: (2026-12-15T15:1...it-supercluster:String) [], RemoteException
+    + CategoryInfo          : NotSpecified: (2026-12-20T19:3...it-supercluster:String) [], RemoteException
     + FullyQualifiedErrorId : NativeCommandError
  
-2026-12-15T15:14:29.918951Z  INFO run_run:build_package_executable:sync_module_dependencies: moonbuild::prepare:107: Mo
+2026-12-20T19:31:21.181825Z  INFO run_run:build_package_executable:sync_module_dependencies: moonbuild::prepare:107: Mo
 dule dependency resolution completed successfully
-2026-12-15T15:14:29.918983Z  INFO run_run:build_package_executable:discover_synced_project:discover_for_build: moonbuil
+2026-12-20T19:31:21.181848Z  INFO run_run:build_package_executable:discover_synced_project:discover_for_build: moonbuil
 d_rupes_recta::discover:68: Starting package discovery across all modules
 Warning: [0027]
    ╭─[ \\?\C:\Users\ywn\Desktop\project\moonbit-supercluster\examples\demo\moon.pkg:6:3 ]
@@ -33,71 +33,64 @@ Warning: [0027]
 es `link` without declaring `pkgtype`. Declare the intended package kind explicitly.
 ───╯
 Warning: `link.js.exports` is deprecated; use `#export_name` attributes in MoonBit source instead.
-2026-12-15T15:14:29.991542Z  INFO run_run:build_package_executable:discover_synced_project:discover_for_build: moonbuil
+2026-12-20T19:31:21.195560Z  INFO run_run:build_package_executable:discover_synced_project:discover_for_build: moonbuil
 d_rupes_recta::discover:140: Package discovery completed packages=137 modules=2
-2026-12-15T15:14:29.993996Z  INFO run_run:build_package_executable: moon::cli::build_flags:203: Final backend configura
+2026-12-20T19:31:21.198271Z  INFO run_run:build_package_executable: moon::cli::build_flags:203: Final backend configura
 tion: Js
-2026-12-15T15:14:30.021000Z  INFO run_run:build_package_executable: moonbuild::compile::session:149: User intent calcul
+2026-12-20T19:31:21.204242Z  INFO run_run:build_package_executable: moonbuild::compile::session:149: User intent calcul
 ated: [Run(PackageId(1v1))]
-2026-12-15T15:14:30.021029Z  INFO run_run:build_package_executable: moonbuild::compile::session:178: Skipping prebuild 
+2026-12-20T19:31:21.204264Z  INFO run_run:build_package_executable: moonbuild::compile::session:178: Skipping prebuild 
 configuration: no applicable scripts
-2026-12-15T15:14:30.021033Z  INFO run_run:build_package_executable: moonbuild::compile::session:182: Expanding user int
+2026-12-20T19:31:21.204268Z  INFO run_run:build_package_executable: moonbuild::compile::session:182: Expanding user int
 ents to requested artifacts
-2026-12-15T15:14:30.021039Z  INFO run_run:build_package_executable: moonbuild::compile::session:185: Begin lowering to 
+2026-12-20T19:31:21.204273Z  INFO run_run:build_package_executable: moonbuild::compile::session:185: Begin lowering to 
 build graph
-2026-12-15T15:14:30.021047Z  INFO run_run:build_package_executable:compile: moonbuild::compile:62: Building compilation
+2026-12-20T19:31:21.204280Z  INFO run_run:build_package_executable:compile: moonbuild::compile:62: Building compilation
  plan for 1 requested artifacts
-2026-12-15T15:14:30.021229Z  INFO run_run:build_package_executable:compile: moonbuild::compile:77: Build plan created s
+2026-12-20T19:31:21.204456Z  INFO run_run:build_package_executable:compile: moonbuild::compile:77: Build plan created s
 uccessfully
-2026-12-15T15:14:30.022201Z  INFO run_run:build_package_executable:compile: moonbuild::compile:104: Execution plan lowe
+2026-12-20T19:31:21.205980Z  INFO run_run:build_package_executable:compile: moonbuild::compile:104: Execution plan lowe
 ring completed successfully
-2026-12-15T15:14:30.022224Z  INFO run_run:build_package_executable: moonbuild::compile::session:221: Build planning com
+2026-12-20T19:31:21.206000Z  INFO run_run:build_package_executable: moonbuild::compile::session:221: Build planning com
 pleted successfully
-2026-12-15T15:14:30.027887Z  INFO run_run:build_package_executable:execute_build:db.open:db.open_existing: n2::db:296: 
+2026-12-20T19:31:21.207300Z  INFO run_run:build_package_executable:execute_build:db.open:db.open_existing: n2::db:296: 
 opening existing database path=\\?\C:\Users\ywn\Desktop\project\moonbit-supercluster\_build\.moon_db path=\\?\C:\Users\
 ywn\Desktop\project\moonbit-supercluster\_build\.moon_db
-2026-12-15T15:14:30.028038Z  INFO run_run:build_package_executable:execute_build:db.open:db.open_existing: n2::db:315: 
+2026-12-20T19:31:21.207950Z  INFO run_run:build_package_executable:execute_build:db.open:db.open_existing: n2::db:315: 
 database loaded successfully path=\\?\C:\Users\ywn\Desktop\project\moonbit-supercluster\_build\.moon_db path=\\?\C:\Use
 rs\ywn\Desktop\project\moonbit-supercluster\_build\.moon_db
-2026-12-15T15:14:30.028130Z  INFO run_run:build_package_executable:execute_build:work.run:work.run_with_logger: n2::wor
+2026-12-20T19:31:21.208037Z  INFO run_run:build_package_executable:execute_build:work.run:work.run_with_logger: n2::wor
 k:746: starting build execution parallelism=12 total_pending=3 parallelism=12 failures_left=Some(10) adopt=false explai
 n=false dirty_on_output=true parallelism=12 failures_left=Some(10) adopt=false explain=false dirty_on_output=true logge
 r_present=false
-2026-12-15T15:14:30.029274Z  INFO run_run:build_package_executable:execute_build:work.run:work.run_with_logger: n2::wor
-k:774: executing build buildid=BuildId(1) location=moonbitgis/supercluster/src@Source@BuildCore:0 parallelism=12 failur
-es_left=Some(10) adopt=false explain=false dirty_on_output=true parallelism=12 failures_left=Some(10) adopt=false expla
-in=false dirty_on_output=true logger_present=false
-2026-12-15T15:14:30.029505Z  INFO run_run:build_package_executable:execute_build:work.run:work.run_with_logger: n2::tas
-k:341: starting task tid=0 buildid=BuildId(1) parallelism=12 failures_left=Some(10) adopt=false explain=false dirty_on_
-output=true parallelism=12 failures_left=Some(10) adopt=false explain=false dirty_on_output=true logger_present=false
-2026-12-15T15:14:30.444160Z  INFO run_run:build_package_executable:execute_build:work.run:work.run_with_logger: n2::wor
-k:858: build succeeded buildid=BuildId(1) location=moonbitgis/supercluster/src@Source@BuildCore:0 parallelism=12 failur
-es_left=Some(10) adopt=false explain=false dirty_on_output=true parallelism=12 failures_left=Some(10) adopt=false expla
-in=false dirty_on_output=true logger_present=false
-2026-12-15T15:14:30.444493Z  INFO run_run:build_package_executable:execute_build:work.run:work.run_with_logger: n2::wor
-k:774: executing build buildid=BuildId(2) location=moonbitgis/supercluster/examples/demo@Source@BuildCore:0 parallelism
-=12 failures_left=Some(10) adopt=false explain=false dirty_on_output=true parallelism=12 failures_left=Some(10) adopt=f
-alse explain=false dirty_on_output=true logger_present=false
-2026-12-15T15:14:30.444919Z  INFO run_run:build_package_executable:execute_build:work.run:work.run_with_logger: n2::tas
+2026-12-20T19:31:21.209132Z  INFO run_run:build_package_executable:execute_build:work.run:work.run_with_logger: n2::wor
+k:785: build up to date, skipping buildid=BuildId(1) parallelism=12 failures_left=Some(10) adopt=false explain=false di
+rty_on_output=true parallelism=12 failures_left=Some(10) adopt=false explain=false dirty_on_output=true logger_present=
+false
+2026-12-20T19:31:21.209576Z  INFO run_run:build_package_executable:execute_build:work.run:work.run_with_logger: n2::wor
+k:774: executing build buildid=BuildId(2) location=varalla/supercluster/examples/demo@Source@BuildCore:0 parallelism=12
+ failures_left=Some(10) adopt=false explain=false dirty_on_output=true parallelism=12 failures_left=Some(10) adopt=fals
+e explain=false dirty_on_output=true logger_present=false
+2026-12-20T19:31:21.209798Z  INFO run_run:build_package_executable:execute_build:work.run:work.run_with_logger: n2::tas
 k:341: starting task tid=0 buildid=BuildId(2) parallelism=12 failures_left=Some(10) adopt=false explain=false dirty_on_
 output=true parallelism=12 failures_left=Some(10) adopt=false explain=false dirty_on_output=true logger_present=false
-2026-12-15T15:14:30.474827Z  INFO run_run:build_package_executable:execute_build:work.run:work.run_with_logger: n2::wor
-k:858: build succeeded buildid=BuildId(2) location=moonbitgis/supercluster/examples/demo@Source@BuildCore:0 parallelism
-=12 failures_left=Some(10) adopt=false explain=false dirty_on_output=true parallelism=12 failures_left=Some(10) adopt=f
-alse explain=false dirty_on_output=true logger_present=false
-2026-12-15T15:14:30.476067Z  INFO run_run:build_package_executable:execute_build:work.run:work.run_with_logger: n2::wor
-k:774: executing build buildid=BuildId(0) location=moonbitgis/supercluster/examples/demo@Source@LinkCore:0 parallelism=
-12 failures_left=Some(10) adopt=false explain=false dirty_on_output=true parallelism=12 failures_left=Some(10) adopt=fa
-lse explain=false dirty_on_output=true logger_present=false
-2026-12-15T15:14:30.476195Z  INFO run_run:build_package_executable:execute_build:work.run:work.run_with_logger: n2::tas
+2026-12-20T19:31:21.235327Z  INFO run_run:build_package_executable:execute_build:work.run:work.run_with_logger: n2::wor
+k:858: build succeeded buildid=BuildId(2) location=varalla/supercluster/examples/demo@Source@BuildCore:0 parallelism=12
+ failures_left=Some(10) adopt=false explain=false dirty_on_output=true parallelism=12 failures_left=Some(10) adopt=fals
+e explain=false dirty_on_output=true logger_present=false
+2026-12-20T19:31:21.236620Z  INFO run_run:build_package_executable:execute_build:work.run:work.run_with_logger: n2::wor
+k:774: executing build buildid=BuildId(0) location=varalla/supercluster/examples/demo@Source@LinkCore:0 parallelism=12 
+failures_left=Some(10) adopt=false explain=false dirty_on_output=true parallelism=12 failures_left=Some(10) adopt=false
+ explain=false dirty_on_output=true logger_present=false
+2026-12-20T19:31:21.236722Z  INFO run_run:build_package_executable:execute_build:work.run:work.run_with_logger: n2::tas
 k:341: starting task tid=0 buildid=BuildId(0) parallelism=12 failures_left=Some(10) adopt=false explain=false dirty_on_
 output=true parallelism=12 failures_left=Some(10) adopt=false explain=false dirty_on_output=true logger_present=false
-2026-12-15T15:14:30.837788Z  INFO run_run:build_package_executable:execute_build:work.run:work.run_with_logger: n2::wor
-k:858: build succeeded buildid=BuildId(0) location=moonbitgis/supercluster/examples/demo@Source@LinkCore:0 parallelism=
-12 failures_left=Some(10) adopt=false explain=false dirty_on_output=true parallelism=12 failures_left=Some(10) adopt=fa
-lse explain=false dirty_on_output=true logger_present=false
-2026-12-15T15:14:30.837918Z  INFO run_run:build_package_executable:execute_build:work.run:work.run_with_logger: n2::wor
-k:871: build execution completed tasks_done=3 tasks_failed=0 success=true parallelism=12 failures_left=Some(10) adopt=f
+2026-12-20T19:31:21.302312Z  INFO run_run:build_package_executable:execute_build:work.run:work.run_with_logger: n2::wor
+k:858: build succeeded buildid=BuildId(0) location=varalla/supercluster/examples/demo@Source@LinkCore:0 parallelism=12 
+failures_left=Some(10) adopt=false explain=false dirty_on_output=true parallelism=12 failures_left=Some(10) adopt=false
+ explain=false dirty_on_output=true logger_present=false
+2026-12-20T19:31:21.302441Z  INFO run_run:build_package_executable:execute_build:work.run:work.run_with_logger: n2::wor
+k:871: build execution completed tasks_done=2 tasks_failed=0 success=true parallelism=12 failures_left=Some(10) adopt=f
 alse explain=false dirty_on_output=true parallelism=12 failures_left=Some(10) adopt=false explain=false dirty_on_output
 =true logger_present=false
 Warning: [0051]
@@ -108,110 +101,6 @@ Warning: [0051]
     │                ╰── Warning (ambiguous_precedence): Operator `>>` and `&` are ambiguous, add parenthesis to disamb
 iguate.
 ────╯
-Warning: [0027]
-    ╭─[ C:\Users\ywn\Desktop\project\moonbit-supercluster\src\geojson.mbt:12:65 ]
-    │
- 12 │ pub fn parse_geojson_points(json : String) -> Array[InputPoint]!GeoJSONError {
-    │                                                                 ──────┬─────  
-    │                                                                       ╰─────── Warning (deprecated_syntax): The s
-yntax `!Err` for error type annotation is deprecated. Use `raise Err` instead.
-────╯
-Warning: [0027]
-    ╭─[ C:\Users\ywn\Desktop\project\moonbit-supercluster\src\geojson.mbt:53:76 ]
-    │
- 53 │ fn parse_geometry_coords(g : Map[String, Json]) -> Array[(Double, Double)]!GeoJSONError {
-    │                                                                            ──────┬─────  
-    │                                                                                  ╰─────── Warning (deprecated_syn
-tax): The syntax `!Err` for error type annotation is deprecated. Use `raise Err` instead.
-────╯
-Warning: [0027]
-    ╭─[ C:\Users\ywn\Desktop\project\moonbit-supercluster\src\geojson.mbt:78:51 ]
-    │
- 78 │ fn parse_pos(a : Array[Json]) -> (Double, Double)!GeoJSONError {
-    │                                                   ──────┬─────  
-    │                                                         ╰─────── Warning (deprecated_syntax): The syntax `!Err` f
-or error type annotation is deprecated. Use `raise Err` instead.
-────╯
-Warning: [0027]
-    ╭─[ C:\Users\ywn\Desktop\project\moonbit-supercluster\src\polygon.mbt:63:54 ]
-    │
- 63 │ pub fn parse_polygons(json : Json) -> Array[Polygon]!PolygonError {
-    │                                                      ──────┬─────  
-    │                                                            ╰─────── Warning (deprecated_syntax): The syntax `!Err
-` for error type annotation is deprecated. Use `raise Err` instead.
-────╯
-Warning: [0027]
-    ╭─[ C:\Users\ywn\Desktop\project\moonbit-supercluster\src\polygon.mbt:69:64 ]
-    │
- 69 │ fn collect_polygons(json : Json, out : Array[Polygon]) -> Unit!PolygonError {
-    │                                                                ──────┬─────  
-    │                                                                      ╰─────── Warning (deprecated_syntax): The sy
-ntax `!Err` for error type annotation is deprecated. Use `raise Err` instead.
-────╯
-Warning: [0027]
-     ╭─[ C:\Users\ywn\Desktop\project\moonbit-supercluster\src\polygon.mbt:110:60 ]
-     │
- 110 │ fn parse_polygon_rings(obj : Map[String, Json]) -> Polygon!PolygonError {
-     │                                                            ──────┬─────  
-     │                                                                  ╰─────── Warning (deprecated_syntax): The synta
-x `!Err` for error type annotation is deprecated. Use `raise Err` instead.
-─────╯
-Warning: [0027]
-     ╭─[ C:\Users\ywn\Desktop\project\moonbit-supercluster\src\polygon.mbt:123:55 ]
-     │
- 123 │ fn parse_ring(ring : Json) -> Array[(Double, Double)]!PolygonError {
-     │                                                       ──────┬─────  
-     │                                                             ╰─────── Warning (deprecated_syntax): The syntax `!E
-rr` for error type annotation is deprecated. Use `raise Err` instead.
-─────╯
-Warning: [0027]
-     ╭─[ C:\Users\ywn\Desktop\project\moonbit-supercluster\src\polygon.mbt:144:37 ]
-     │
- 144 │ fn jnum_or_fail(j : Json) -> Double!PolygonError {
-     │                                     ──────┬─────  
-     │                                           ╰─────── Warning (deprecated_syntax): The syntax `!Err` for error type
- annotation is deprecated. Use `raise Err` instead.
-─────╯
-Warning: [0027]
-     ╭─[ C:\Users\ywn\Desktop\project\moonbit-supercluster\src\supercluster.mbt:399:21 ]
-     │
- 399 │ ) -> Array[Feature]!PolygonError {
-     │                     ──────┬─────  
-     │                           ╰─────── Warning (deprecated_syntax): The syntax `!Err` for error type annotation is d
-eprecated. Use `raise Err` instead.
-─────╯
-Warning: [0027]
-     ╭─[ C:\Users\ywn\Desktop\project\moonbit-supercluster\src\supercluster.mbt:423:92 ]
-     │
- 423 │ pub fn Supercluster::get_children(self : Supercluster, cluster_id : Int) -> Array[Feature]!ClusterError {
-     │                                                                                            ──────┬─────  
-     │                                                                                                  ╰─────── Warnin
-g (deprecated_syntax): The syntax `!Err` for error type annotation is deprecated. Use `raise Err` instead.
-─────╯
-Warning: [0027]
-     ╭─[ C:\Users\ywn\Desktop\project\moonbit-supercluster\src\supercluster.mbt:459:21 ]
-     │
- 459 │ ) -> Array[Feature]!ClusterError {
-     │                     ──────┬─────  
-     │                           ╰─────── Warning (deprecated_syntax): The syntax `!Err` for error type annotation is d
-eprecated. Use `raise Err` instead.
-─────╯
-Warning: [0027]
-     ╭─[ C:\Users\ywn\Desktop\project\moonbit-supercluster\src\supercluster.mbt:474:10 ]
-     │
- 474 │ ) -> Int!ClusterError {
-     │          ──────┬─────  
-     │                ╰─────── Warning (deprecated_syntax): The syntax `!Err` for error type annotation is deprecated. 
-Use `raise Err` instead.
-─────╯
-Warning: [0027]
-     ╭─[ C:\Users\ywn\Desktop\project\moonbit-supercluster\src\supercluster.mbt:554:96 ]
-     │
- 554 │ pub fn Supercluster::get_cluster_expansion_zoom(self : Supercluster, cluster_id0 : Int) -> Int!ClusterError {
-     │                                                                                                ──────┬─────  
-     │                                                                                                      ╰─────── Wa
-rning (deprecated_syntax): The syntax `!Err` for error type annotation is deprecated. Use `raise Err` instead.
-─────╯
 loaded 2000 points
 --- clusters per zoom ---
 z0: 2 features, 2000 points inside clusters

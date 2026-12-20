@@ -1,6 +1,10 @@
-name = "moonbitgis/supercluster"
+name = "varalla/supercluster"
 
 version = "0.1.0"
+
+preferred_target = "js"
+
+supported_targets = "js"
 
 description = "MoonBit port of mapbox/supercluster: fast geospatial point clustering based on a zoom-level hierarchy of KD-trees, for WebGIS (Wasm/JS bindings ready)."
 

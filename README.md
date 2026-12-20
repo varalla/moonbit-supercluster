@@ -86,7 +86,7 @@ per-zoom clustering algorithm, parity testing), see
 ## Installation
 
 ```
-moon add moonbitgis/supercluster
+moon add varalla/supercluster
 ```
 
 > **Note**: this package is not yet published to the mooncakes.io registry —
@@ -99,7 +99,7 @@ Then import it in your package config:
 
 ```
 import {
-  "moonbitgis/supercluster/src" @sc,
+  "varalla/supercluster/src" @sc,
 }
 ```
 
@@ -401,12 +401,15 @@ synthetic points, identical seeded inputs and identical options
 
 | Operation | MoonBit port (JS backend) | Original JS | Ratio |
 | --- | --- | --- | --- |
-| load (build full hierarchy) | 3,329 ms | 1,234 ms | 2.70x |
-| query (getClusters, avg of 100 calls) | 6.76 ms | 2.08 ms | 3.25x |
+| load (build full hierarchy) | 2,052 ms | 926 ms | 2.22x |
+| query (getClusters, avg of 100 calls) | 4.74 ms | 0.54 ms | 8.74x |
 
-Cluster counts match on every query batch (parity sanity check). The port
-runs through the MoonBit JS backend; native/Wasm-GC backends are expected to
-close part of the gap.
+Cluster counts match on every query batch (parity sanity check). Ratios
+fluctuate run-to-run with JIT conditions (earlier runs measured load 2.4–2.7x,
+query 3.3–8.8x on the same machine); the MoonBit query figure also includes
+JSON string serialization of the result, which the original API returns as
+objects. The port runs through the MoonBit JS backend; native/Wasm-GC
+backends are expected to close part of the gap.
 
 ## Tests
 

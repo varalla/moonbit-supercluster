@@ -7,7 +7,7 @@
 - **定位**：MoonBit 黑客松 2026 参赛项目——纯 MoonBit 移植 [mapbox/supercluster](https://github.com/mapbox/supercluster)（含内嵌 [mourner/kdbush](https://github.com/mourner/kdbush)），海量地图点聚合库。mooncakes.io 无同类实现（已实测检索）。
 - **仓库**：双仓库——gitee `https://gitee.com/YWNdesign/moonbit-supercluster`（origin，主仓库）+ GitHub 镜像 `https://github.com/varalla/moonbit-supercluster`（remote 名 `github`）。**注意：本地 master 已跟踪 github/master**，默认 push 会去 GitHub，推 gitee 需显式 `git push origin master`。
 - **本地路径**：`C:\Users\Admin\Desktop\前端项目\moonbit-supercluster`
-- **模块名**：`moonbitgis/supercluster`，版本 0.1.0，License BSD-2-Clause（与上游一致，注明衍生作品归属）
+- **模块名**：`varalla/supercluster`，版本 0.1.0，License BSD-2-Clause（与上游一致，注明衍生作品归属）。**2026-12-21 由 moonbitgis/supercluster 改名**：mooncakes 注册表强制包名前缀=登录用户名，mooncakes 用户名跟随 GitHub OAuth（varalla）且设置页无改名入口，故改包名而非建新 GitHub 账号；同步改动 moon.mod / 双 README / docs / moon.pkg×2 / mbapi main.mbt 版本串并重建产物（release 模式）
 - **状态**：🚧 **开发中（对外口径）**——技术上 26/26 测试全绿（17 对拍原版 + 9 扩展）、demo 可运行、双语 README 已推送，但**作品尚未完成，只是可运行 demo**。README 状态行写「🚧 开发中」，任何对外材料不得声称已完成；曾按"已完成"打过 `v0.1.0` tag 后按用户要求撤回（本地+双远程已删），真完成前勿再打 release tag。
 - **许可合规（2026-12-03 初审驳回后修复）**：上游 mapbox/supercluster 与 mourner/kdbush 均为 **ISC**（不是 BSD——此前源文件头注释写错已纠正）。ISC 要求版权+许可声明随所有副本保留。现修复：`THIRD_PARTY_NOTICES.md`（两份 ISC 全文逐字保留 + 衍生文件映射 + DataV.GeoAtlas 边界数据/高德瓦片来源说明）、LICENSE 尾部加第三方指引、三个衍生文件（supercluster.mbt/kdbush.mbt/places_fixture_test.mbt）头部带 ISC 声明、双 README 许可节改写。DataV 再分发条款按"仅演示用途 + 注明来源"处理。
 - **许可合规二审驳回（2026-12-04，提交 861c1f4）与修复**：mbapi.js 是 moon build 打包产物，**内联了 moonbitlang/core（Apache-2.0）编译代码**——审核要求随分发补 Apache-2.0 全文 + 上游 NOTICE（IDEA 归属 + fdlibm/v8/Go/musl/Arm/FreeBSD/zlib 七类二级许可）。修复：THIRD_PARTY_NOTICES.md 新增 §5（core Apache-2.0 全文 + NOTICE 全文逐字，注明打包自 moon 0.1.20261117 工具链内置 core）、**mbapi.js 头部加 attribution 注释**（单独拷走产物也自带声明；注意：该注释下次重建产物会被覆盖，需重加或后处理固化）、LICENSE/双 README/项目申报书许可节同步。两轮驳回均为纯文档/注释级合规，无代码变更。
@@ -138,14 +138,14 @@ web-demo/                  浏览器在线演示（Leaflet + 广东六城 10 万
 6. ✅ 对拍验证证据截图——2026-12-15 完成：真实输出存 `评审材料/1_moon_test_26of26_原始日志.txt`（total=26 passed=26 failed=0）
 7. ❌ 演示视频（1–5 分钟）；分镜脚本已备好：`评审材料/录屏分镜脚本.md`（测试→控制台 demo→web-demo 三段一次录完）
 8. ✅ 效果截图——2026-12-15 完成：3 张 web-demo 真实运行截图（全省视野 z9 / 广州区域筛选 / GCJ-02 纠偏切换，浏览器实拍，统计面板数据已核对），存 `评审材料/2、3、4 号 jpg`；控制台 demo 输出存 `评审材料/5 号 txt`
-9. ❌ mooncakes.io 发布（可选硬证据，需注册 moonbitgis 账号后 `moon publish`；注意与"未完成"口径的关系）
+9. ✅ mooncakes.io 发布（2026-12-21 dry-run 通过，正式发布待用户执行 `moon publish`；包名 varalla/supercluster，与「🚧 开发中」口径不冲突——0.1.0 即早期版本）
 10. ✅ 在线地图体验页（web-demo：Leaflet 真实地图 + 广东 10 万点聚合，一举三得——同时产出 #4 增强版/#6/#8 的素材；演示录屏 #7 仍需录制）
 
 **最小补齐路径**：仅剩 #7 录屏（按 `评审材料/录屏分镜脚本.md` 走一遍，约 10 分钟；#6/#8 素材已在 `评审材料/`）。
 
 ## 待办 / 后续方向
 
-- [ ] mooncakes.io 发布（`moon publish`，需注册 moonbitgis 账号）——2026-12-21 状态：moon.mod 就绪（0.1.0），本机 moon 0.1.20261207 可用；卡在 `moon login` 授权（用户自行完成）；流程 = mooncakes.io 用 GitHub varalla 注册/登录 → `moon login` → `moon publish --dry-run` → `moon publish`
+- [ ] mooncakes.io 发布（`moon publish`）——2026-12-21 状态：**dry-run 已通过（Server 202 Accepted）**，只差用户执行正式 `moon publish`。关键修复：moon.mod 加 `preferred_target = "js"`（publish 内置检查默认打 wasm 后端，mbapi 的 extern "js" 会报错；该文件不支持 `#` 注释）；THIRD_PARTY_NOTICES §5 provenance 已更新（现产物由 moon 0.1.20261207 release 构建，注明曾为 0.1.20261117 构建）；**新版 moon build 产物路径变为 `_build\js\release\build\...`（debug 默认，须 --release），基准/产物部署勿用 debug 构建**
 - [ ] Wasm 绑定产物落地（核心库已验证：`moon test --target wasm-gc src` / `--target wasm src` 均 26/26 全绿，2026-11-23；卡点在 web-demo/mbapi 的 `extern "js"` 不支持 wasm-gc 后端，需重写 FFI——宿主一次性喂数据 + 字符串缓冲区出参 + loader.js，浏览器不能直接 import .wasm；当前对外产物仅 JS 后端 mbapi.js）。**2026-12-21 用户拍板：本次验收不做，验收通过后作为二期特性**——评估结论：非官方验收必需；价值在性能（JS 后端比原版慢 2.7–3.25x，Wasm-GC 预期缩小差距）与技术叙事（MoonBit 主推 Wasm-GC）；话术口径写「核心库 Wasm/Wasm-GC 测试通过（26/26），浏览器绑定在路线图中」
 - [x] 性能基准对比原版 JS（2026-12-21 完成：bench/ 目录 1M 点同种子同选项对拍，load 2.70x / query 3.25x，簇数逐批一致；结果入双语 README Performance 节 + 评审材料/7 号文件；提交 fb5a5ea）
 - [x] mbapi.js 头部 attribution 固化（2026-12-21 完成：web-demo/tools/add_attribution.js 幂等脚本，重建后补跑；JS_BINDING_API.md 重建步骤已更新；提交 fb5a5ea）

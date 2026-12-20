@@ -70,7 +70,7 @@ moon test --target js
 ## 安装
 
 ```
-moon add moonbitgis/supercluster
+moon add varalla/supercluster
 ```
 
 > **备注**：本包尚未发布到 mooncakes.io 包仓库，上述命令需待正式发版后可用。
@@ -81,7 +81,7 @@ moon add moonbitgis/supercluster
 
 ```
 import {
-  "moonbitgis/supercluster/src" @sc,
+  "varalla/supercluster/src" @sc,
 }
 ```
 
@@ -359,10 +359,12 @@ maxZoom=16`；测试工具见 [`bench/`](bench/)）：
 
 | 操作 | MoonBit 移植（JS 后端） | 原版 JS | 倍率 |
 | --- | --- | --- | --- |
-| load（构建完整层级索引） | 3,329 ms | 1,234 ms | 2.70x |
-| query（getClusters，100 次均值） | 6.76 ms | 2.08 ms | 3.25x |
+| load（构建完整层级索引） | 2,052 ms | 926 ms | 2.22x |
+| query（getClusters，100 次均值） | 4.74 ms | 0.54 ms | 8.74x |
 
-每批查询的簇数量完全一致（对齐 sanity check）。当前产物经 MoonBit JS
+每批查询的簇数量完全一致（对齐 sanity check）。倍率随 JIT 条件逐轮波动
+（同机此前若干轮测得 load 2.4–2.7x、query 3.3–8.8x）；MoonBit 侧 query
+计时含结果 JSON 序列化，而原版 API 直接返回对象。当前产物经 MoonBit JS
 后端编译；native/Wasm-GC 后端预期能缩小部分差距。
 
 ## 测试

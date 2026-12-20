@@ -91,8 +91,11 @@ THIS SOFTWARE.
     the used parts of the MoonBit standard library moonbitlang/core
     (including JSON parsing, string builders and numeric formatting) into
     this single-file artifact, which is distributed in this repository.
-- Toolchain: moon 0.1.20261117 (the standard library is provided by the
-  toolchain; no separate moon.lock entry).
+- Toolchain: moon 0.1.20261207 (the standard library is provided by the
+  toolchain; no separate moon.lock entry). A previous build of
+  `web-demo/mbapi.js` was produced by moon 0.1.20261117; the bundled core
+  material is Apache-2.0 in either case, and this section applies to both
+  builds.
 - Apache-2.0 compliance: the full license text is reproduced verbatim
   below, and the upstream NOTICE file content is reproduced verbatim
   beneath it (Apache-2.0 §4(d) permits embedding the NOTICE content in a
