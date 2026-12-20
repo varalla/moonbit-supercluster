@@ -1,4 +1,4 @@
-# moonbit-supercluster 项目结构与实现逻辑详解
+﻿# moonbit-supercluster 项目结构与实现逻辑详解
 
 > 本文面向想要理解/参与开发的读者，逐文件拆解项目结构，并深入讲解移植的算法核心。
 > 上游参考：[mapbox/supercluster](https://github.com/mapbox/supercluster) v7（JS）、[mourner/kdbush](https://github.com/mourner/kdbush)（JS）。

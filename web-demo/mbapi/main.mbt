@@ -22,7 +22,7 @@ let coord_ref : Ref[@sc.CoordSystem] = Ref(@sc.Wgs84)
 
 /// Library version tag, also used as a smoke test for the JS binding.
 pub fn sc_version() -> String {
-  "varalla/supercluster 0.1.0 (MoonBit JS backend)"
+  "varalla/supercluster 0.1.1 (MoonBit JS backend)"
 }
 
 /// Parse a GeoJSON FeatureCollection of city polygons into regions.
