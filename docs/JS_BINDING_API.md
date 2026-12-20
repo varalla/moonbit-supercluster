@@ -8,7 +8,7 @@ MoonBit `link.js.exports` 机制暴露给 JavaScript 的**全部 5 个函数**�
 - 产物文件：[`web-demo/mbapi.js`](../web-demo/mbapi.js)（ES Module，已入库，
   由 `moon build --target js web-demo/mbapi` 生成）
 - 依赖：无（单文件即可 `import`，无需打包器）
-- 对应库版本：varalla/supercluster 0.1.3（`sc_version()` 可查）
+- 对应库版本：varalla/supercluster 0.1.4（`sc_version()` 可查）
 
 **绑定层为什么有区域与坐标系接口**：WebGIS 实际项目中常需对海量 POI
 数据快速展示分布，并按市 → 区/县 → 街道 → 社区等行政区划细分展示；
@@ -80,7 +80,7 @@ JS 函数读取数据。**产物在模块加载（`import` 执行）时就捕获
 | | |
 | --- | --- |
 | 输入参数 | 无 |
-| 返回 | 版本串，如 `"varalla/supercluster 0.1.3 (MoonBit JS backend)"` |
+| 返回 | 版本串，如 `"varalla/supercluster 0.1.4 (MoonBit JS backend)"` |
 | 错误 | 无 |
 
 兼作 JS 绑定冒烟测试——app.js 启动时调用它并显示在统计面板第一行，
