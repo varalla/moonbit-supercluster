@@ -138,7 +138,7 @@ web-demo/                  浏览器在线演示（Leaflet + 广东六城 10 万
 6. ✅ 对拍验证证据截图——2026-12-15 完成：真实输出存 `评审材料/1_moon_test_26of26_原始日志.txt`（total=26 passed=26 failed=0）
 7. ✅ 演示视频（2026-12-21 完成：87 秒 1080p，三段结构=测试→控制台 demo→web-demo，含分镜三重录版（2558×1386 降采样）与「放大缩小性能流畅」字幕；ffmpeg 合成流水线：lavfi 片头/片尾卡 + drawtext 中文字幕（msyh.ttc + textfile 避转义）+ concat，PS5 坑=$font: 需写 ${font}、脚本需 BOM、stderr 触发 EAP Stop）；成片在 评审材料/7_演示视频.mp4（45.9MB，.gitignore 排除仅表单上传）+ moonbit资料/演示视频_成片.mp4；录屏分镜脚本用完已删，原始素材在 C:\Users\ywn\Desktop\moonbit资料\
 8. ✅ 效果截图——2026-12-15 完成：3 张 web-demo 真实运行截图（全省视野 z9 / 广州区域筛选 / GCJ-02 纠偏切换，浏览器实拍，统计面板数据已核对），存 `评审材料/2、3、4 号 jpg`；控制台 demo 输出存 `评审材料/5 号 txt`
-9. ✅ mooncakes.io 发布（**2026-12-21 完成：0.1.0 + 0.1.1 双版本均已上线**。0.1.1 为乱码修复版：mooncakes 资源站 text/markdown 响应缺 charset 头导致 zh 浏览器 GBK 误读，已给打包内 3 个中文 md 加 UTF-8 BOM 自保，服务端 BOM 已实测确认；根治需平台加头，可顺手反馈）
+9. ✅ mooncakes.io 发布（**2026-12-21 完成：0.1.0→0.1.4 共 5 个版本上线**。0.1.4 为终态：状态行 ✅ 已发布、中文 md BOM、attribution 头、sc_version() 0.1.4 全部线上实测确认；.moonignore 隐私排除线上抽查 404 ✓。教训：0.1.3 发布时未重建产物导致包内 sc_version() 仍报 0.1.2——**每次发版前必须 bump 四处版本（moon.mod/main.mbt/JS_BINDING_API×2）并重建 release 产物**）
 10. ✅ 在线地图体验页（web-demo：Leaflet 真实地图 + 广东 10 万点聚合，一举三得——同时产出 #4 增强版/#6/#8 的素材；演示录屏 #7 仍需录制）
 
 **最小补齐路径**：已完成（2026-12-21：#7 录屏成片入库材料目录；#9 mooncakes 0.1.x 已发布；仅剩通过原报名渠道提交验收话术 + 上传视频）。
