@@ -1,0 +1,9 @@
+# Excluded from mooncakes.io packages (moon publish / moon package).
+# Git tracking is NOT affected by this file.
+# NOTE: a .moonignore in a directory REPLACES that directory's .gitignore
+# for packaging, so rules that used to live in .gitignore are repeated here.
+/评审材料/
+/项目申报书.md
+/bench/bench_result_latest.txt
+node_modules/
+target/
