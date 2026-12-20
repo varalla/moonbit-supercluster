@@ -8140,7 +8140,7 @@ function _M0FP37varalla12supercluster3src15parse__polygons(json) {
   return new _M0DTPC16result6ResultGRPB5ArrayGRP37varalla12supercluster3src7PolygonERP37varalla12supercluster3src12PolygonErrorE2Ok(result);
 }
 function _M0FP47varalla12supercluster10web_2ddemo5mbapi11sc__version() {
-  return "varalla/supercluster 0.1.2 (MoonBit JS backend)";
+  return "varalla/supercluster 0.1.3 (MoonBit JS backend)";
 }
 function _M0FP47varalla12supercluster10web_2ddemo5mbapi16sc__set__regions(geojson) {
   let r;
