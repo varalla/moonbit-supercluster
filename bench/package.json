@@ -1,0 +1,9 @@
+{
+  "name": "moonbit-supercluster-bench",
+  "private": true,
+  "type": "module",
+  "description": "Performance benchmark: MoonBit port vs original mapbox/supercluster (1M synthetic points, Node).",
+  "scripts": {
+    "bench": "node run_bench.mjs"
+  }
+}

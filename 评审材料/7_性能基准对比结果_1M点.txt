@@ -1,0 +1,14 @@
+=== moonbit-supercluster vs mapbox/supercluster benchmark ===
+points: 1,000,000  queries: 5 bboxes x 20 repeats  options: minPoints=3 radius=60 maxZoom=16
+
+version: moonbitgis/supercluster 0.1.0 (MoonBit JS backend)
+[MoonBit] load(1,000,000 pts): 3329 ms
+[MoonBit] query avg over 100 calls: 6.76 ms  (first-batch feature count: 15)
+
+[Original] load(1,000,000 pts): 1234 ms
+[Original] query avg over 100 calls: 2.08 ms  (first-batch feature count: 15)
+
+=== summary (Node, same machine) ===
+load  : MoonBit 3329 ms  vs  Original 1234 ms  (ratio 2.70x)
+query : MoonBit 6.76 ms  vs  Original 2.08 ms  (ratio 3.25x)
+counts: MoonBit 15  vs  Original 15  (first query batch, parity sanity check)

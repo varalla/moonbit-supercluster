@@ -351,6 +351,20 @@ let regions = try @sc.parse_polygons(fc) catch {
 - 未设置 `reduce` 时（`stride = 6`），上游实现会越界读取属性槽，JS 中被
   静默当作 `undefined`；本移植用显式边界检查复现相同的可见行为。
 
+## 性能
+
+与原版 `mapbox/supercluster` 的基准对比（Node，1,000,000 合成点，两侧
+输入由同一随机种子生成、聚类选项一致：`minPoints=3 / radius=60 /
+maxZoom=16`；测试工具见 [`bench/`](bench/)）：
+
+| 操作 | MoonBit 移植（JS 后端） | 原版 JS | 倍率 |
+| --- | --- | --- | --- |
+| load（构建完整层级索引） | 3,329 ms | 1,234 ms | 2.70x |
+| query（getClusters，100 次均值） | 6.76 ms | 2.08 ms | 3.25x |
+
+每批查询的簇数量完全一致（对齐 sanity check）。当前产物经 MoonBit JS
+后端编译；native/Wasm-GC 后端预期能缩小部分差距。
+
 ## 测试
 
 26 个测试：17 个**与原版实现的对拍测试**（期望值逐字取自上游 `test/test.js`

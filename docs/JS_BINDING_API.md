@@ -281,7 +281,10 @@ web-demo 的处理：`gd_points.json` 是 WGS-84 合成点，`gd_cities.json`
 5. **重建产物**：改动 [main.mbt](../web-demo/mbapi/main.mbt) 后执行
    `moon build --target js web-demo/mbapi`，将
    `target/js/release/build/web-demo/mbapi/mbapi.js` 覆盖
-   [`web-demo/mbapi.js`](../web-demo/mbapi.js)。
+   [`web-demo/mbapi.js`](../web-demo/mbapi.js)，**然后必须补跑**
+   `node web-demo/tools/add_attribution.js`——重建会丢失文件头部的
+   第三方许可 attribution 注释（见 THIRD_PARTY_NOTICES.md §5），该脚本
+   幂等地将其补回。
 
 ---
 

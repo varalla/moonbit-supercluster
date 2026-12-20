@@ -393,6 +393,21 @@ including its edge-case quirks:
   property slot out of bounds, which JS silently treats as `undefined`;
   the port reproduces the same visible behavior with an explicit bounds check.
 
+## Performance
+
+Benchmark against the original `mapbox/supercluster` (Node, 1,000,000
+synthetic points, identical seeded inputs and identical options
+`minPoints=3 / radius=60 / maxZoom=16`; harness in [`bench/`](bench/)):
+
+| Operation | MoonBit port (JS backend) | Original JS | Ratio |
+| --- | --- | --- | --- |
+| load (build full hierarchy) | 3,329 ms | 1,234 ms | 2.70x |
+| query (getClusters, avg of 100 calls) | 6.76 ms | 2.08 ms | 3.25x |
+
+Cluster counts match on every query batch (parity sanity check). The port
+runs through the MoonBit JS backend; native/Wasm-GC backends are expected to
+close part of the gap.
+
 ## Tests
 
 26 tests: 17 **parity tests against the reference implementation** (expected
