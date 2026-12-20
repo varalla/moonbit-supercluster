@@ -23,7 +23,7 @@ const { sc_version, sc_build_index, sc_clusters, sc_set_regions, sc_clusters_in_
 const map = L.map('map', { zoomControl: true }).setView([22.95, 113.5], 9);
 L.tileLayer('https://webrd0{s}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x={x}&y={y}&z={z}', {
   subdomains: ['1', '2', '3', '4'],
-  attribution: '© 高德地图 | 聚类引擎 moonbitgis/supercluster（MoonBit JS 后端）',
+  attribution: '© 高德地图 | 聚类引擎 varalla/supercluster（MoonBit JS 后端）',
   maxZoom: 18,
 }).addTo(map);
 const layer = L.layerGroup().addTo(map);
