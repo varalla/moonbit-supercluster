@@ -38,8 +38,9 @@ moon test --target js
 # Total tests: 26, passed: 26, failed: 0.
 ```
 
-> **Status**: 🚧 in development — currently a runnable demo (26/26 tests pass,
-> 17 of them verbatim parity tests against the upstream), the work is not finished yet.
+> **Status**: ✅ published — this hackathon milestone is complete and under review
+> (26/26 tests pass, 17 of them verbatim parity tests against the upstream;
+> live on mooncakes.io: `moon add varalla/supercluster`).
 
 ## Why it's fast
 

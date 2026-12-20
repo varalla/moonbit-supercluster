@@ -29,8 +29,8 @@ moon test --target js
 # Total tests: 26, passed: 26, failed: 0.
 ```
 
-> **状态**：🚧 开发中 —— 目前为可运行 demo（26/26 测试通过，其中 17 个为
-> 与原版逐字对拍），作品尚未完成。
+> **状态**：✅ 已发布 —— 本期黑客松作品已完成并提交评审（26/26 测试通过，
+> 其中 17 个为与原版逐字对拍；已上线 mooncakes.io：`moon add varalla/supercluster`）。
 
 ## 为什么快
 
