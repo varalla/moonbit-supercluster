@@ -96,7 +96,7 @@ web-demo/                  浏览器在线演示（Leaflet + 广东六城 10 万
 ## 扩展功能（2026-11-23 新增，26/26 测试 = 17 对拍 + 9 扩展）
 
 - **坐标系输入**（`src/coord.mbt`）：`Options.coord_system~`（默认 Wgs84 = 不开启），可选 Gcj02/Bd09。load() 投影前纠偏到 WGS-84，feature_json 输出前还原回输入坐标系（GCJ 数据配高德底图）。GCJ→WGS 逆变换**固定迭代 2 次**（round-trip 误差 ~3e-9 度 ≈ 0.3mm；单次近似是 1–2m）；正变换精确；境外点（out_of_china 矩形）直通。6 个转换函数 pub 可独立用。对拍：eviltransform 系 JS 公式独立生成期望值，容差 1e-9 度。
-- **多边形区域**（`src/polygon.mbt`）：`Options.regions~`（默认空数组 = 关闭），传 `parse_polygons(json)` 解析的 GeoJSON Polygon/MultiPolygon/FeatureCollection，**数组下标即 region id**。load() 时每点做 even-odd 射线法 PIP（带洞支持）**锚定**到 region_ids[i]（-1=区域外），层级索引行为不变；`get_clusters_in_region(region_id, bbox..., zoom)`：**簇按中心**判定（中心还原到输入坐标系后 PIP——用户确认的语义：跨边界簇整体归中心侧，缩放后同规则）、单点按锚定 id 精确匹配；无效 id 抛 `PolygonError`。实现用 `get_clusters_pred`（get_clusters 的 predicate 内部变体，日期线递归生效）。
+- **多边形区域**（`src/polygon.mbt`）：`Options.regions~`（默认空数组 = 关闭），传 `parse_polygons(json)` 解析的 GeoJSON Polygon/MultiPolygon/FeatureCollection，**数组下标即 region id**。**2026-12-21 修复 0.1.2：MultiPolygon 特征从「每成员一个 region」改为「整个特征合并为一个 region」（多外环 even-odd 天然正确）**——旧实现下 DataV 多岛屿城市（珠海 69 成员/深圳 5 成员）把后续城市 region id 推到 6..78，web-demo 下拉传特征下标查珠海/佛山/东莞/中山全为空（广州/深圳碰巧命中）。load() 时每点做 even-odd 射线法 PIP（带洞支持）**锚定**到 region_ids[i]（-1=区域外），层级索引行为不变；`get_clusters_in_region(region_id, bbox..., zoom)`：**簇按中心**判定（中心还原到输入坐标系后 PIP——用户确认的语义：跨边界簇整体归中心侧，缩放后同规则）、单点按锚定 id 精确匹配；无效 id 抛 `PolygonError`。实现用 `get_clusters_pred`（get_clusters 的 predicate 内部变体，日期线递归生效）。
 - **设计取舍（用户拍板）**：序列化/反序列化方案**放弃不做**；两功能均为边界层，默认关闭时行为与上游逐位一致（17 个对拍测试未动）。未来可拓展方向：MVT 瓦片二进制输出、KNN、增量更新、Wasm 验证。
 - 提交拆分手法：`supercluster.mbt`/`features_test.mbt` 两功能交织 → 先备份完整版到 %TEMP%，摘除 region 部分跑 22/22 提交 coord，再恢复跑 26/26 提交 region（每次提交独立编译全绿）。
 

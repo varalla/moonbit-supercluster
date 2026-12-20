@@ -80,11 +80,14 @@ test "polygon: parse geojson featurecollection / multi polygon" {
       raise TestError(msg)
     }
   }
-  expect_true(regions.length() == 3, "fc: 1 polygon + multi polygon of 2")
+  // One region per FEATURE: a MultiPolygon merges all member polygons into
+  // a single region (region id == GeoJSON feature index).
+  expect_true(regions.length() == 2, "fc: 1 polygon feature + 1 multipolygon feature")
   expect_true(regions[0].contains(0.5, 0.5), "region0 contains interior")
   expect_true(!regions[0].contains(2.5, 0.5), "region0 excludes other cells")
-  expect_true(regions[1].contains(2.5, 0.5), "region1 from multipolygon[0]")
-  expect_true(regions[2].contains(4.5, 0.5), "region2 from multipolygon[1]")
+  expect_true(regions[1].contains(2.5, 0.5), "region1 merged multipolygon member 0")
+  expect_true(regions[1].contains(4.5, 0.5), "region1 merged multipolygon member 1")
+  expect_true(!regions[1].contains(0.5, 0.5), "region1 excludes region0 interior")
   // invalid geometry type must raise
   let bad = parse_json_or_fail(BAD_JSON)
   let r : Result[Array[Polygon], PolygonError] = try Ok(parse_polygons(bad)) catch {

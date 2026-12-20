@@ -595,9 +595,9 @@ var _M0FPC28internal7strconv17parse__scientificN8exp__numS721 = 0n;
 var _M0FP47varalla12supercluster10web_2ddemo5mbapi12regions__ref = _M0MPC13ref3Ref3RefGRPB5ArrayGRP37varalla12supercluster3src7PolygonEE(new _M0TPB5ArrayGRP37varalla12supercluster3src7PolygonE([], 0));
 var _M0FP47varalla12supercluster10web_2ddemo5mbapi10index__ref = _M0MPC13ref3Ref3RefGORP37varalla12supercluster3src12SuperclusterE(undefined);
 var _M0FP47varalla12supercluster10web_2ddemo5mbapi10coord__ref = _M0MPC13ref3Ref3RefGRP37varalla12supercluster3src11CoordSystemE(0);
-var _M0FP47varalla12supercluster10web_2ddemo5mbapi16sc__build__indexN6constrS2128 = 16;
-var _M0FP47varalla12supercluster10web_2ddemo5mbapi16sc__build__indexN6constrS2129 = 3;
-var _M0FP47varalla12supercluster10web_2ddemo5mbapi16sc__build__indexN6constrS2130 = new _M0DTPC16option6OptionGdE4Some(60);
+var _M0FP47varalla12supercluster10web_2ddemo5mbapi16sc__build__indexN6constrS2136 = 16;
+var _M0FP47varalla12supercluster10web_2ddemo5mbapi16sc__build__indexN6constrS2137 = 3;
+var _M0FP47varalla12supercluster10web_2ddemo5mbapi16sc__build__indexN6constrS2138 = new _M0DTPC16option6OptionGdE4Some(60);
 function _M0MPC16string10StringView12unsafe__view(self, start, end) {
   return new _M0TPC16string10StringView(self.str, self.start + start | 0, self.start + end | 0);
 }
@@ -8061,6 +8061,7 @@ function _M0FP37varalla12supercluster3src17collect__polygons(json, out) {
                       if (_x$3.$tag === 5) {
                         const _Array$2 = _x$3;
                         const _polys = _Array$2._0;
+                        const merged = new _M0TPB5ArrayGRPB5ArrayGUddEEE([], 0);
                         const _bind$7 = _polys.len;
                         const _bind$8 = _polys.buf;
                         let _tmp$4 = 0;
@@ -8074,20 +8075,35 @@ function _M0FP37varalla12supercluster3src17collect__polygons(json, out) {
                             _M0MPB3Map3setGsRPC14json4JsonE(tmp, "type", new _M0DTPC14json4Json6String(_p));
                             _M0MPB3Map3setGsRPC14json4JsonE(tmp, "coordinates", poly);
                             const _bind$10 = _M0FP37varalla12supercluster3src21parse__polygon__rings(tmp);
-                            let _tmp$5;
+                            let member;
                             if (_bind$10.$tag === 1) {
                               const _ok = _bind$10;
-                              _tmp$5 = _ok._0;
+                              member = _ok._0;
                             } else {
                               return _bind$10;
                             }
-                            _M0MPC15array5Array4pushGRP37varalla12supercluster3src7PolygonE(out, _tmp$5);
+                            const _bind$11 = member.rings;
+                            const _bind$12 = _bind$11.len;
+                            const _bind$13 = _bind$11.buf;
+                            let _tmp$5 = 0;
+                            while (true) {
+                              const _$2 = _tmp$5;
+                              if (_$2 < _bind$12) {
+                                const ring = _bind$13[_$2];
+                                _M0MPC15array5Array4pushGRP37varalla12supercluster3src7PolygonE(merged, ring);
+                                _tmp$5 = _$2 + 1 | 0;
+                                continue;
+                              } else {
+                                break;
+                              }
+                            }
                             _tmp$4 = _ + 1 | 0;
                             continue;
                           } else {
-                            return new _M0DTPC16result6ResultGuRP37varalla12supercluster3src12PolygonErrorE2Ok(undefined);
+                            break;
                           }
                         }
+                        return new _M0DTPC16result6ResultGuRP37varalla12supercluster3src12PolygonErrorE2Ok(_M0MPC15array5Array4pushGRP37varalla12supercluster3src7PolygonE(out, _M0MP37varalla12supercluster3src7Polygon3new(merged)));
                       } else {
                         break _L$4;
                       }
@@ -8124,7 +8140,7 @@ function _M0FP37varalla12supercluster3src15parse__polygons(json) {
   return new _M0DTPC16result6ResultGRPB5ArrayGRP37varalla12supercluster3src7PolygonERP37varalla12supercluster3src12PolygonErrorE2Ok(result);
 }
 function _M0FP47varalla12supercluster10web_2ddemo5mbapi11sc__version() {
-  return "varalla/supercluster 0.1.1 (MoonBit JS backend)";
+  return "varalla/supercluster 0.1.2 (MoonBit JS backend)";
 }
 function _M0FP47varalla12supercluster10web_2ddemo5mbapi16sc__set__regions(geojson) {
   let r;
@@ -8193,7 +8209,7 @@ function _M0FP47varalla12supercluster10web_2ddemo5mbapi16sc__build__index(count,
   }
   const coord_system = coord_sys === 1 ? 1 : 0;
   _M0FP47varalla12supercluster10web_2ddemo5mbapi10coord__ref.val = coord_system;
-  const index = _M0MP37varalla12supercluster3src12Supercluster4load(_M0MP37varalla12supercluster3src12Supercluster3new(_M0MP37varalla12supercluster3src7Options3new(undefined, _M0FP47varalla12supercluster10web_2ddemo5mbapi16sc__build__indexN6constrS2128, _M0FP47varalla12supercluster10web_2ddemo5mbapi16sc__build__indexN6constrS2129, _M0FP47varalla12supercluster10web_2ddemo5mbapi16sc__build__indexN6constrS2130, _M0DTPC16option6OptionGdE4None__, undefined, -1, undefined, _M0DTPC16option6OptionGOWRPC14json4JsonRPC14json4JsonEuE4None__, coord_system, _M0FP47varalla12supercluster10web_2ddemo5mbapi12regions__ref.val)), points);
+  const index = _M0MP37varalla12supercluster3src12Supercluster4load(_M0MP37varalla12supercluster3src12Supercluster3new(_M0MP37varalla12supercluster3src7Options3new(undefined, _M0FP47varalla12supercluster10web_2ddemo5mbapi16sc__build__indexN6constrS2136, _M0FP47varalla12supercluster10web_2ddemo5mbapi16sc__build__indexN6constrS2137, _M0FP47varalla12supercluster10web_2ddemo5mbapi16sc__build__indexN6constrS2138, _M0DTPC16option6OptionGdE4None__, undefined, -1, undefined, _M0DTPC16option6OptionGOWRPC14json4JsonRPC14json4JsonEuE4None__, coord_system, _M0FP47varalla12supercluster10web_2ddemo5mbapi12regions__ref.val)), points);
   _M0FP47varalla12supercluster10web_2ddemo5mbapi10index__ref.val = index;
   return index.num_points;
 }

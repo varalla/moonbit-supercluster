@@ -12,6 +12,8 @@ pub(all) suberror PolygonError {
 
 /// A planar polygon: `rings[0]` is the outer ring, the remaining rings are
 /// holes. Even-odd rule across all rings handles holes automatically.
+/// Rings of a merged MultiPolygon may contain several outer rings; the
+/// even-odd parity across disjoint outers stays correct.
 pub struct Polygon {
   rings : Array[Array[(Double, Double)]]
 }
@@ -56,10 +58,12 @@ fn ring_contains(
 }
 
 /// Parse region polygons from GeoJSON. Accepts a FeatureCollection, a JSON
-/// array of features/geometries, or a single feature/geometry. Polygon
-/// features contribute one region each, MultiPolygon features contribute
-/// one region per member polygon; regions are numbered in input order and
-/// that index is the region id used by `get_clusters_in_region`.
+/// array of features/geometries, or a single feature/geometry. Each Polygon
+/// feature contributes one region; each MultiPolygon feature contributes
+/// exactly ONE region with all member polygons merged (even-odd across
+/// multiple outers and holes stays correct). Regions are numbered in input
+/// order and that index is the region id used by `get_clusters_in_region`,
+/// matching the GeoJSON feature index callers see.
 pub fn parse_polygons(json : Json) -> Array[Polygon]!PolygonError {
   let result : Array[Polygon] = []
   collect_polygons(json, result)
@@ -91,13 +95,20 @@ fn collect_polygons(json : Json, out : Array[Polygon]) -> Unit!PolygonError {
         Some(String("Polygon")) => out.push(parse_polygon_rings(m))
         Some(String("MultiPolygon")) =>
           match m.get("coordinates") {
-            Some(Array(polys)) =>
+            Some(Array(polys)) => {
+              // One region per MultiPolygon feature: merge all member rings.
+              let merged : Array[Array[(Double, Double)]] = []
               for poly in polys {
                 let tmp : Map[String, Json] = Map([])
                 tmp.set("type", Json::string("Polygon"))
                 tmp.set("coordinates", poly)
-                out.push(parse_polygon_rings(tmp))
+                let member = parse_polygon_rings(tmp)
+                for ring in member.rings {
+                  merged.push(ring)
+                }
               }
+              out.push(Polygon::new(merged))
+            }
             _ => raise PolygonError("MultiPolygon needs coordinates")
           }
         _ => raise PolygonError(err)
