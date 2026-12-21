@@ -64,7 +64,7 @@ encode(c) = ((c - 0.5) * 2^30).to_int()   // supercluster.mbt L155
 
 ```
 moonbit-supercluster/
-├── moon.mod                    模块定义（TOML）：varalla/supercluster 0.1.0
+├── moon.mod                    模块定义（TOML）：varalla/supercluster 0.1.4
 ├── LICENSE                     BSD-2-Clause（含上游归属声明）
 ├── README.md / README_zh.md    双语使用文档
 ├── docs/ARCHITECTURE.md        本文
