@@ -145,9 +145,9 @@ web-demo/                  浏览器在线演示（Leaflet + 广东六城 10 万
 
 ## 待办 / 后续方向
 
-- [ ] mooncakes.io 发布（`moon publish`）——2026-12-21 状态：**dry-run 已通过（Server 202 Accepted）**，只差用户执行正式 `moon publish`。关键修复：moon.mod 加 `preferred_target = "js"`（publish 内置检查默认打 wasm 后端，mbapi 的 extern "js" 会报错；该文件不支持 `#` 注释）；THIRD_PARTY_NOTICES §5 provenance 已更新（现产物由 moon 0.1.20261207 release 构建，注明曾为 0.1.20261117 构建）；**新版 moon build 产物路径变为 `_build\js\release\build\...`（debug 默认，须 --release），基准/产物部署勿用 debug 构建**
+- [x] mooncakes.io 发布（**2026-12-21 完成：0.1.0→0.1.4 共 5 版上线，终态 0.1.4 线上实测确认**，详见 Demo 材料清单 #9；本条与 L141 为同一事项，旧 dry-run 记录已归档）。沉淀三条关键经验：moon.mod 必须加 `preferred_target = "js"`（publish 内置检查默认打 wasm 后端，mbapi 的 extern "js" 会报错；该文件不支持 `#` 注释）；**每次发版前必须 bump 四处版本（moon.mod/main.mbt/JS_BINDING_API×2）并重建 release 产物**（0.1.3 曾因未重建导致包内 sc_version 滞后）；**新版 moon build 产物路径为 `_build\js\release\build\...`（debug 默认，须 --release），基准/产物部署勿用 debug 构建**
 - [ ] Wasm 绑定产物落地（核心库已验证：`moon test --target wasm-gc src` / `--target wasm src` 均 26/26 全绿，2026-11-23；卡点在 web-demo/mbapi 的 `extern "js"` 不支持 wasm-gc 后端，需重写 FFI——宿主一次性喂数据 + 字符串缓冲区出参 + loader.js，浏览器不能直接 import .wasm；当前对外产物仅 JS 后端 mbapi.js）。**2026-12-21 用户拍板：本次验收不做，验收通过后作为二期特性**——评估结论：非官方验收必需；价值在性能（JS 后端比原版慢 2.7–3.25x，Wasm-GC 预期缩小差距）与技术叙事（MoonBit 主推 Wasm-GC）；话术口径写「核心库 Wasm/Wasm-GC 测试通过（26/26），浏览器绑定在路线图中」
 - [x] 打 tag + Release（2026-12-21 完成：附注 tag `v0.1.4` 已推双仓库；GitHub Release 已建 https://github.com/varalla/moonbit-supercluster/releases/tag/v0.1.4 （用 git credential 管理器令牌调 API，令牌未落盘）；gitee Release 网页版未建——API 需 personal access token 而凭据库存的是密码型，如需 gitee 发布页可在 tag 页面手动点「创建发布」）
 - [x] 性能基准对比原版 JS（2026-12-21 完成：bench/ 目录 1M 点同种子同选项对拍，load 2.70x / query 3.25x，簇数逐批一致；结果入双语 README Performance 节 + 评审材料/8 号文件（原 7 号，因与视频重号改 8）；提交 fb5a5ea）
 - [x] mbapi.js 头部 attribution 固化（2026-12-21 完成：web-demo/tools/add_attribution.js 幂等脚本，重建后补跑；JS_BINDING_API.md 重建步骤已更新；提交 fb5a5ea）
-- [ ] 黑客松提交材料（演示视频/截图）
+- [x] 黑客松提交材料（演示视频/截图）——2026-12-21 完成：录屏成片、效果截图、测试日志、基准结果均已入库 `评审材料/`；**仅剩动作 = 通过原报名渠道提交验收话术 + 上传视频**
